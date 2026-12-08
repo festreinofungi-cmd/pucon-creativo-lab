@@ -3,6 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 import json
+import re
 from collections import Counter
 from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree as ET
@@ -65,21 +66,20 @@ for filename in ('index.html','privacidad.html','contacto-enviado.html','404.htm
             assert p.meta.get(field), f'Falta {field}'
         assert p.meta['og:image'].endswith('/assets/pucon-creativo-og.jpg')
         assert 'Ministerio de las Culturas, las Artes y el Patrimonio' in html
-        assert 'https://formsubmit.co/redpuconcreativo@gmail.com' in html
-        assert 'name="_captcha" value="false"' not in html
         assert 'privacidad.html' in html
         assert '<template id="contact-template">' in html
         contact = json.loads((ROOT/'content'/'sitio.json').read_text(encoding='utf-8'))
         assert contact['contacto'] == 'redpuconcreativo@gmail.com'
         assert contact['instagram'] == 'https://www.instagram.com/pucon.creativo/'
         assert isinstance(contact['formulario_activo'], bool)
+        if contact['formulario_activo']:
+            assert re.fullmatch(r'https://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec', contact.get('formulario_url', '')), 'Falta una URL publicada de Apps Script'
         assert 'name="email" type="email"' in html, 'El correo debe alimentar Reply-To'
         for panel in ('prioridades', 'brechas', 'tipologias', 'canales'):
             assert f'aria-controls="panel-{panel}"' in html
             assert f'aria-labelledby="tab-{panel}"' in html
 cfg=json.loads((ROOT/'content/analytics.json').read_text(encoding='utf-8'))
 if cfg.get('enabled'):
-    import re
     assert re.fullmatch(r'G-[A-Z0-9]+',cfg.get('measurement_id','')), 'ID GA4 no válido'
 sitemap=ET.parse(ROOT/'sitemap.xml')
 assert sitemap.find('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc').text=='https://puconcreativo.cl/'
