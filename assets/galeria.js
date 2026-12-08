@@ -16,13 +16,13 @@ if (gallery) {
   const previews = gallery.querySelectorAll('[data-gallery-preview]');
   let index = 0;
   let timer;
-  let paused = reducedMotion.matches;
+  let paused = false;
   let inView = false;
 
   function schedule() {
     clearTimeout(timer);
     if (!paused && inView && !document.hidden && !dialog.open) {
-      timer = setTimeout(() => show(index + 1), 5000);
+      timer = setTimeout(() => show(index + 1), 3000);
     }
   }
 
@@ -102,12 +102,8 @@ if (gallery) {
     show(index + (event.key === 'ArrowLeft' ? -1 : 1));
   });
 
-  gallery.addEventListener('focusin', event => {
-    if (!dialog.open && event.target !== toggle && event.target.matches(':focus-visible')) setPaused(true);
-  });
   showPreviews.addEventListener('change', updatePreviews);
   toggle.addEventListener('click', () => setPaused(!paused));
-  reducedMotion.addEventListener('change', () => setPaused(reducedMotion.matches));
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
