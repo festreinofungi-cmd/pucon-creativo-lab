@@ -97,12 +97,14 @@ footer{background:#111739;color:#d3d5e7;padding:60px 0 30px}.footer-grid{display
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Pucón Creativo","url":"https://puconcreativo.cl/","logo":"https://puconcreativo.cl/assets/logo-pucon-creativo.png","email":"redpuconcreativo@gmail.com","sameAs":["https://www.instagram.com/pucon.creativo/"]}</script>
 <script src="assets/site.js?v=contacto-redes" defer></script>
 <script src="assets/analytics.js" defer></script>
+<link rel="stylesheet" href="assets/galeria.css">
+<script src="assets/galeria.js" defer></script>
 </head>
 <body>
 <a class="pc-skip" href="#contenido-principal">Ir al contenido principal</a>
 <header><nav aria-label="Navegación principal">
 <a class="brand" href="#inicio"><img alt="Logo de Pucón Creativo" src="assets/logo-pucon-creativo.png" width="880" height="1010"/><span>PUCÓN CREATIVO<small>RED DE ECONOMÍAS CREATIVAS</small></span></a>
-<div class="links fallback" id="links"><a href="#somos">Qué es</a><a href="#ecosistema">Ecosistema</a><a href="#mapeo">Mapeo</a><a href="#agenda" hidden>Agenda</a><a href="#gobernanza">La Red</a><a href="#actualidad" hidden>Actualidad</a><a class="nav-cta" href="#participa">Contacto</a></div>
+<div class="links fallback" id="links"><a href="#somos">Qué es</a><a href="#ecosistema">Ecosistema</a><a href="#mapeo">Mapeo</a><a href="#agenda" hidden>Agenda</a><a href="#gobernanza">La Red</a><a href="#galeria">Fotos</a><a href="#actualidad" hidden>Actualidad</a><a class="nav-cta" href="#participa">Contacto</a></div>
 <button aria-controls="links" aria-expanded="false" class="hamburger" id="menu-toggle" type="button" hidden>☰ Menú</button>
 </nav></header>
 <main id="contenido-principal" tabindex="-1">
@@ -155,6 +157,143 @@ footer{background:#111739;color:#d3d5e7;padding:60px 0 30px}.footer-grid{display
   </div>
 </section>
 <section class="sec" id="actualidad" hidden><div class="container"><span class="label">ACTUALIDAD</span><h2>Historias, noticias<br/>y avances.</h2><div class="grid-3" id="noticias-edicion"><p class="mensaje-vacio">Pronto publicaremos noticias, convocatorias y avances de Pucón Creativo.</p></div></div></section>
+<section class="sec gallery" id="galeria" aria-labelledby="gallery-heading">
+  <div class="container gallery-frame">
+    <h2 id="gallery-heading">La Red en acción</h2>
+    <div class="gallery-stage">
+      <a class="gallery-photo" href="assets/galeria/foto-01.webp" aria-label="Ampliar foto: Taller de gobernanza y asociatividad">
+        <img src="assets/galeria/foto-01.webp" alt="Taller de gobernanza y asociatividad" width="1200" height="1600" loading="lazy" decoding="async">
+        <span class="gallery-expand" aria-hidden="true"></span>
+      </a>
+      <button class="gallery-control gallery-prev" type="button" aria-label="Foto anterior" data-gallery-step="-1" data-gallery-controls hidden></button>
+      <button class="gallery-control gallery-next" type="button" aria-label="Foto siguiente" data-gallery-step="1" data-gallery-controls hidden></button>
+    </div>
+    <div class="gallery-meta">
+      <p class="gallery-title" id="gallery-caption">Taller de gobernanza y asociatividad</p>
+      <button class="gallery-control gallery-toggle" type="button" aria-label="Pausar carrusel" data-gallery-controls hidden></button>
+    </div>
+    <div class="gallery-dots" role="group" aria-label="Elegir una foto" data-gallery-controls hidden></div>
+  </div>
+  <dialog class="gallery-dialog" aria-labelledby="gallery-dialog-caption">
+    <button class="gallery-control gallery-close" type="button" aria-label="Cerrar foto" autofocus>×</button>
+    <figure>
+      <img alt="">
+      <figcaption id="gallery-dialog-caption"></figcaption>
+    </figure>
+    <button class="gallery-control gallery-prev" type="button" aria-label="Foto anterior" data-gallery-step="-1"></button>
+    <button class="gallery-control gallery-next" type="button" aria-label="Foto siguiente" data-gallery-step="1"></button>
+  </dialog>
+  <script id="gallery-data" type="application/json">[
+  {
+    "src": "assets/galeria/foto-01.webp",
+    "title": "Taller de gobernanza y asociatividad",
+    "width": 1200,
+    "height": 1600
+  },
+  {
+    "src": "assets/galeria/foto-02.webp",
+    "title": "Taller de gobernanza y asociatividad 2",
+    "width": 1200,
+    "height": 1600
+  },
+  {
+    "src": "assets/galeria/foto-03.webp",
+    "title": "Taller de agenda común",
+    "width": 1202,
+    "height": 1600
+  },
+  {
+    "src": "assets/galeria/foto-04.webp",
+    "title": "Taller de agenda común 2",
+    "width": 1202,
+    "height": 1600
+  },
+  {
+    "src": "assets/galeria/foto-05.webp",
+    "title": "Taller de economías creativas con MAEC",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "src": "assets/galeria/foto-06.webp",
+    "title": "Taller de economías creativas con MAEC 2",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "src": "assets/galeria/foto-07.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 1",
+    "width": 1600,
+    "height": 896
+  },
+  {
+    "src": "assets/galeria/foto-08.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 2",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-09.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 3",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-10.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 4",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-11.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 5",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-12.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 6",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-13.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 7",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-14.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 8",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-15.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 9",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-16.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 10",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-17.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 11",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "src": "assets/galeria/foto-18.webp",
+    "title": "Actividades de vinculación FRF y Pucón Creativo 2026 · 12",
+    "width": 1280,
+    "height": 960
+  }
+]</script>
+</section>
 <section class="sec join" id="participa" aria-labelledby="contact-title">
   <div class="container contact-layout">
     <h2 id="contact-title">Conecta con Pucón Creativo</h2>
