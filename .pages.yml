@@ -22,12 +22,6 @@ content:
         label: Presentación breve
         type: text
         required: true
-      - name: contacto
-        label: Correo institucional (opcional)
-        type: string
-      - name: instagram
-        label: URL de Instagram (opcional)
-        type: string
       - name: informe
         label: URL del informe del mapeo
         type: string
@@ -101,6 +95,9 @@ content:
       - name: imagen
         label: Imagen (opcional)
         type: image
+      - name: imagen_alt
+        label: Descripción accesible de la imagen
+        type: string
       - name: publicado
         label: Mostrar en el sitio
         type: boolean

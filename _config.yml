@@ -1,0 +1,9 @@
+# GitHub Pages publishes from the repository root. Keep project documentation
+# and development tooling out of the deployed website.
+exclude:
+  - README.md
+  - PRUEBA-CONEXION-CHATGPT.md
+  - docs
+  - scripts
+  - .pages.yml
+  - .gitignore
