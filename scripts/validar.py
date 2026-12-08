@@ -25,6 +25,14 @@ html=(ROOT/'index.html').read_text(encoding='utf8')
 for section in ['inicio','somos','ecosistema','mapeo','agenda','gobernanza','actualidad','participa']:
     assert f'id="{section}"' in html, f"Falta sección {section}"
 assert '352' in html, 'Verificar la base de mapeo publicada'
+gallery_data = re.search(r'<script id="gallery-data" type="application/json">(.*?)</script>', html, re.S)
+assert gallery_data, 'Faltan los datos de la galería'
+photos = json.loads(gallery_data.group(1))
+assert photos, 'La galería debe tener al menos una foto'
+for photo in photos:
+    assert re.fullmatch(r'assets/galeria/[a-z0-9-]+\.webp', photo['src']), 'Formato de ruta de galería incorrecto'
+    assert (ROOT / photo['src']).is_file(), f"Falta la imagen {photo['src']}"
+    assert photo['title'].strip() and photo['width'] > 0 and photo['height'] > 0, 'Datos de foto incompletos'
 class Parser(HTMLParser):
     def error(self,message): raise ValueError(message)
 Parser().feed(html)
