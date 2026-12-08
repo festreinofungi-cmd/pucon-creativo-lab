@@ -8,7 +8,7 @@ from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
-required=["index.html", "noticia.html", "assets/logo-pucon-creativo.png", "assets/banner-pucon-creativo.jpg", "assets/logo-reino-fungi.png", "content/sitio.json", "content/agenda.json", "content/noticias.json", ".pages.yml"]
+required=["index.html", "noticia.html", "assets/logo-pucon-creativo.png", "assets/banner-pucon-creativo.jpg", "assets/logo-reino-fungi.png", "content/sitio.json", "content/agenda.json", "content/noticias.json", ".pages.yml", "assets/site.js"]
 for filename in required:
     p=ROOT/filename
     assert p.is_file(), f"Falta {filename}"
@@ -68,6 +68,15 @@ for filename in ('index.html','privacidad.html','contacto-enviado.html','404.htm
         assert 'https://formsubmit.co/redpuconcreativo@gmail.com' in html
         assert 'name="_captcha" value="false"' not in html
         assert 'privacidad.html' in html
+        assert '<template id="contact-template">' in html
+        contact = json.loads((ROOT/'content'/'sitio.json').read_text(encoding='utf-8'))
+        assert contact['contacto'] == 'redpuconcreativo@gmail.com'
+        assert contact['instagram'] == 'https://www.instagram.com/pucon.creativo/'
+        assert isinstance(contact['formulario_activo'], bool)
+        assert 'name="email" type="email"' in html, 'El correo debe alimentar Reply-To'
+        for panel in ('prioridades', 'brechas', 'tipologias', 'canales'):
+            assert f'aria-controls="panel-{panel}"' in html
+            assert f'aria-labelledby="tab-{panel}"' in html
 cfg=json.loads((ROOT/'content/analytics.json').read_text(encoding='utf-8'))
 if cfg.get('enabled'):
     import re

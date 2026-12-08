@@ -1,57 +1,27 @@
-# Pucón Creativo — Laboratorio de diseño web
+# Pucón Creativo
 
-Este repositorio es el **laboratorio de diseño y prototipado**, no el sitio público definitivo de Pucón Creativo.
+Sitio de la Red de Gestión del Territorio Creativo de Pucón. La rama `main` alimenta GitHub Pages para [puconcreativo.cl](https://puconcreativo.cl/). Los cambios se revisan en ramas de trabajo antes de integrarse.
 
-## Estado
-
-- Versión base: prototipo visual con identidad gráfica proporcionada para Pucón Creativo.
-- Secciones: portada, presentación, ecosistema, mapeo, agenda, gobernanza, noticias y participación.
-- Datos del mapeo: **352 respuestas** y porcentajes publicados en el resumen/informe del mapeo. No confundir con la base de formularios actualizada posteriormente.
-- Noticias y agenda: estructura preparada, **sin publicaciones inventadas** (`content/agenda.json`, `content/noticias.json`).
-- Sitio público `puconcreativo.cl`: **no conectado**. No hay archivo `CNAME` ni cambio de DNS.
-- Directorio de documentos: reservado para entregables públicos aprobados.
-
-## Cómo ver el prototipo
-
-### Abrir localmente
-
-Para visualizar también las listas de noticias y agenda (que usan `fetch()`), iniciar un servidor estático en la carpeta raíz:
+## Vista previa y validación
 
 ```sh
 python3 -m http.server 8080
+python3 scripts/validar.py
 ```
 
-Luego abrir `http://localhost:8080`.
+Abre `http://localhost:8080` para revisar la página y sus archivos JSON. GitHub Actions ejecuta la validación de la estructura y enlaces. GitHub Pages publica los archivos estáticos y aplica las exclusiones de `_config.yml`.
 
-### Vista de prueba con GitHub Pages
+## Edición
 
-Cuando decidamos activar la vista de laboratorio, ir a `Settings → Pages → Build and deployment`, elegir `Deploy from a branch`, rama `main` y carpeta `/ (root)`. La URL de pruebas será:
+- `content/sitio.json`: presentación y enlace al informe público del mapeo.
+- `content/agenda.json` y `content/noticias.json`: la sección correspondiente aparece cuando contiene una entrada aprobada con `publicado: true`. Las imágenes de noticias pueden incluir `imagen_alt`.
+- `assets/uploads/` y `documentos/`: solo imágenes y documentos autorizados para difusión pública. El repositorio es público. Mantén las bases de respuestas, información de contacto no autorizada y credenciales fuera de GitHub.
+- `.pages.yml`: configuración editorial preparada para Pages CMS. Comprueba la instalación y los permisos antes de habilitar ese flujo.
+- `content/analytics.json`: activa la medición solo con una propiedad GA4 autorizada y un identificador real. La etiqueta se carga después de aceptar estadísticas. Revisa medición mejorada, privacidad y eventos en GA4 antes de activar.
+- `formulario_activo` en `content/sitio.json`: el formulario requiere validar el tratamiento de datos, activar su destino y confirmar la recepción en Gmail. Usa el enlace directo al buzón mientras esta comprobación esté pendiente.
 
-**https://festreinofungi-cmd.github.io/pucon-creativo-lab/**
+El mapeo publicado corresponde a un estudio exploratorio de participación voluntaria con 352 respuestas. Registra fuente, corte, denominadores y aprobación antes de reemplazar cifras o publicar un nuevo informe.
 
-Esta es solo una dirección de pruebas independiente del dominio oficial. Cada actualización de la rama `main` se publicará automáticamente en Pages una vez habilitado.
+## Publicación y reversión
 
-## Edición de diseño desde ChatGPT / GitHub
-
-Los cambios de diseño se trabajarán en ramas `diseno/...`, se revisarán mediante pull requests y se integrarán en `main` una vez aprobados. Se recomienda verificar móvil y escritorio antes de integrar.
-
-## Edición de contenido (preparada, no activada)
-
-El archivo `.pages.yml` define un esquema futuro para Pages CMS. Durante la etapa de diseño, los campos y el funcionamiento editorial pueden modificarse.
-
-## Fuentes y cuidados
-
-- Informe de mapeo: https://drive.google.com/file/d/1N3PSCy8HWKX1rpr0u7PnchMHRvWD5v2Q/view
-- Resultados exploratorios con convocatoria voluntaria; no constituyen un censo de todas las iniciativas de Pucón.
-- **No** subir datos personales de las respuestas del mapeo a este repositorio público.
-- Imágenes de identidad: entregadas para este proyecto por el equipo.
-- No conectar `puconcreativo.cl` ni configurar DNS hasta tener una versión aprobada.
-
-## Pendientes de diseño
-
-1. Afinar dirección de arte, proporciones y composición de la portada.
-2. Revisar toda la experiencia móvil, navegación y accesibilidad.
-3. Validar narrativa institucional, gobernanza y llamados a participar.
-4. Decidir visualizaciones y profundidad de los datos del mapeo.
-5. Diseñar fichas de noticias y actividades y el futuro directorio.
-6. Aprobar textos, créditos, recursos gráficos y documentos públicos antes del lanzamiento.
+Abre un pull request a `main`, consulta los chequeos y revisa escritorio, móvil y navegación por teclado. Tras integrar, comprueba el despliegue de Pages, los canales de contacto, el sitemap y los recursos de marca. Si una versión falla, aplica una reversión mediante un nuevo commit y verifica el dominio tras el despliegue.
