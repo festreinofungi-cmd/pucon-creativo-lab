@@ -1,0 +1,15 @@
+/* Set the real measurement ID in content/analytics.json. No analytics before opt-in. */
+(function(){
+'use strict';
+const key='pc-statistics-v1';
+let id='',active=false,panel=null,loaded=false;
+function preference(){try{return localStorage.getItem(key)}catch(_){return null}}
+function save(value){try{localStorage.setItem(key,value)}catch(_){}}
+function emit(name,params={}){if(active&&typeof window.gtag==='function')window.gtag('event',name,params)}
+function start(){if(loaded)return;loaded=true;active=true;window['ga-disable-'+id]=false;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname});const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.append(script)}
+function choose(value){save(value);if(value==='yes'){window['ga-disable-'+id]=false;if(!loaded)start();else active=true}else{active=false;window['ga-disable-'+id]=true;for(const cookie of document.cookie.split(';')){const name=cookie.split('=')[0].trim();if(/^_ga(?:_|$)/.test(name)){document.cookie=name+'=; Max-Age=0; path=/';document.cookie=name+'=; Max-Age=0; path=/; domain='+location.hostname}}}if(panel){panel.remove();panel=null}}
+function show(){if(panel)return;panel=document.createElement('aside');panel.className='pc-consent';panel.setAttribute('aria-label','Preferencias de estadísticas');const p=document.createElement('p');p.textContent='¿Nos ayudas a mejorar Pucón Creativo? Con tu autorización medimos visitas e interacciones mediante Google Analytics.';panel.append(p);for(const [label,value] of [['Aceptar estadísticas','yes'],['Rechazar','no']]){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>choose(value));panel.append(b)}const a=document.createElement('a');a.href='privacidad.html';a.textContent='Privacidad';a.style.textDecoration='underline';panel.append(a);document.body.append(panel)}
+fetch('content/analytics.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(c=>{if(!c||c.enabled!==true||!/^G-[A-Z0-9]+$/.test(c.measurement_id||''))return;id=c.measurement_id;const settings=document.getElementById('pc-privacy-settings');if(settings){settings.hidden=false;settings.addEventListener('click',show)}const p=preference();if(p==='yes')start();else if(p!=='no')show()}).catch(()=>{});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const href=a.getAttribute('href')||'';if(a.hasAttribute('data-report-link'))emit('mapping_report_click');else if(href.startsWith('mailto:'))emit('contact_email_click');else if(href.includes('instagram.com/pucon.creativo'))emit('instagram_click');else if(href==='#participa')emit('contact_section_click')});
+document.addEventListener('submit',e=>{if(e.target.matches('.contact-form'))emit('contact_form_attempt')});
+})();
