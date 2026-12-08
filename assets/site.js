@@ -48,7 +48,7 @@ tabs.forEach((tab, index) => {
 });
 
 async function readContent(name) {
-  const response = await fetch(`content/${name}.json`);
+  const response = await fetch(`content/${name}.json`, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Contenido no disponible: ${name}`);
   return response.json();
 }
@@ -160,7 +160,6 @@ function renderSite(config) {
   });
   window.addEventListener('pageshow', reset);
   template.replaceWith(form);
-  form.parentElement.classList.add('with-form');
 }
 
 readContent('sitio').then(renderSite).catch(console.warn);
