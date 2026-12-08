@@ -3,5 +3,6 @@
   "contacto": "redpuconcreativo@gmail.com",
   "instagram": "https://www.instagram.com/pucon.creativo/",
   "informe": "https://drive.google.com/file/d/1N3PSCy8HWKX1rpr0u7PnchMHRvWD5v2Q/view",
-  "formulario_activo": false
+  "formulario_activo": true,
+  "formulario_url": "https://script.google.com/macros/s/AKfycbyw-zzMTdp7Nb0cTInWmglf4tEeBL-2v-uvQtsXKg6pM1ioOWSod1YB8mMzLqHOdvC4/exec"
 }

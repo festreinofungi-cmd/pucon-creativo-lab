@@ -18,7 +18,7 @@ Abre `http://localhost:8080` para revisar la página y sus archivos JSON. GitHub
 - `assets/uploads/` y `documentos/`: solo imágenes y documentos autorizados para difusión pública. El repositorio es público. Mantén las bases de respuestas, información de contacto no autorizada y credenciales fuera de GitHub.
 - `.pages.yml`: configuración editorial preparada para Pages CMS. Comprueba la instalación y los permisos antes de habilitar ese flujo.
 - `content/analytics.json`: activa la medición solo con una propiedad GA4 autorizada y un identificador real. La etiqueta se carga después de aceptar estadísticas. Revisa medición mejorada, privacidad y eventos en GA4 antes de activar.
-- `formulario_activo` en `content/sitio.json`: el formulario requiere validar el tratamiento de datos, activar su destino y confirmar la recepción en Gmail. Usa el enlace directo al buzón mientras esta comprobación esté pendiente.
+- `formulario_activo` en `content/sitio.json`: habilita el formulario junto con `formulario_url`, que contiene la URL publicada de Google Apps Script. Después de cambiar la implementación, comprueba la recepción y la dirección de respuesta en Gmail.
 
 El mapeo publicado corresponde a un estudio exploratorio de participación voluntaria con 352 respuestas. Registra fuente, corte, denominadores y aprobación antes de reemplazar cifras o publicar un nuevo informe.
 

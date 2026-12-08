@@ -143,9 +143,11 @@ function renderSite(config) {
   const reportUrl = safeUrl(config.informe);
   if (reportUrl) document.querySelector('[data-report-link]').href = reportUrl;
 
-  if (config.formulario_activo !== true) return;
+  const endpoint = config.formulario_url;
+  if (config.formulario_activo !== true || !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint || '')) return;
   const template = document.getElementById('contact-template');
   const form = template.content.firstElementChild.cloneNode(true);
+  form.action = endpoint;
   const button = form.querySelector('[type=submit]');
   const status = form.querySelector('[role=status]');
   const reset = () => {
