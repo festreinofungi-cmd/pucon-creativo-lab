@@ -97,8 +97,8 @@ footer{background:#111739;color:#d3d5e7;padding:60px 0 30px}.footer-grid{display
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Pucón Creativo","url":"https://puconcreativo.cl/","logo":"https://puconcreativo.cl/assets/logo-pucon-creativo.png","email":"redpuconcreativo@gmail.com","sameAs":["https://www.instagram.com/pucon.creativo/"]}</script>
 <script src="assets/site.js?v=contacto-redes" defer></script>
 <script src="assets/analytics.js" defer></script>
-<link rel="stylesheet" href="assets/galeria.css">
-<script src="assets/galeria.js" defer></script>
+<link rel="stylesheet" href="assets/galeria.css?v=abierta">
+<script src="assets/galeria.js?v=abierta" defer></script>
 </head>
 <body>
 <a class="pc-skip" href="#contenido-principal">Ir al contenido principal</a>
@@ -161,16 +161,20 @@ footer{background:#111739;color:#d3d5e7;padding:60px 0 30px}.footer-grid{display
   <div class="container gallery-frame">
     <h2 id="gallery-heading">La Red en acción</h2>
     <div class="gallery-stage">
+      <button class="gallery-peek" type="button" aria-label="Foto anterior" data-gallery-preview="-1" data-gallery-step="-1" data-gallery-controls hidden><img alt="" decoding="async"></button>
       <a class="gallery-photo" href="assets/galeria/foto-01.webp" aria-label="Ampliar foto: Taller de gobernanza y asociatividad">
         <img src="assets/galeria/foto-01.webp" alt="Taller de gobernanza y asociatividad" width="1200" height="1600" loading="lazy" decoding="async">
         <span class="gallery-expand" aria-hidden="true"></span>
       </a>
-      <button class="gallery-control gallery-prev" type="button" aria-label="Foto anterior" data-gallery-step="-1" data-gallery-controls hidden></button>
-      <button class="gallery-control gallery-next" type="button" aria-label="Foto siguiente" data-gallery-step="1" data-gallery-controls hidden></button>
+      <button class="gallery-peek" type="button" aria-label="Foto siguiente" data-gallery-preview="1" data-gallery-step="1" data-gallery-controls hidden><img alt="" decoding="async"></button>
     </div>
     <div class="gallery-meta">
       <p class="gallery-title" id="gallery-caption">Taller de gobernanza y asociatividad</p>
-      <button class="gallery-control gallery-toggle" type="button" aria-label="Pausar carrusel" data-gallery-controls hidden></button>
+      <div class="gallery-actions" role="group" aria-label="Controles del carrusel" data-gallery-controls hidden>
+        <button class="gallery-control gallery-prev" type="button" aria-label="Foto anterior" data-gallery-step="-1"></button>
+        <button class="gallery-control gallery-toggle" type="button" aria-label="Pausar carrusel"></button>
+        <button class="gallery-control gallery-next" type="button" aria-label="Foto siguiente" data-gallery-step="1"></button>
+      </div>
     </div>
     <div class="gallery-dots" role="group" aria-label="Elegir una foto" data-gallery-controls hidden></div>
   </div>

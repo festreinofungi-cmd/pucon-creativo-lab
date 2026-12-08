@@ -12,20 +12,32 @@ if (gallery) {
   const expandedImage = dialog.querySelector('img');
   const expandedTitle = dialog.querySelector('figcaption');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const showPreviews = matchMedia('(min-width: 701px)');
+  const previews = gallery.querySelectorAll('[data-gallery-preview]');
   let index = 0;
   let timer;
   let paused = reducedMotion.matches;
   let inView = false;
-  let hovered = false;
 
   function schedule() {
     clearTimeout(timer);
-    if (!paused && inView && !hovered && !document.hidden && !dialog.open && !gallery.matches(':focus-within')) {
+    if (!paused && inView && !document.hidden && !dialog.open) {
       timer = setTimeout(() => show(index + 1), 5000);
     }
   }
 
+  function updatePreviews() {
+    if (!showPreviews.matches) return;
+    previews.forEach(button => {
+      const offset = Number(button.dataset.galleryPreview);
+      const photo = photos[(index + offset + photos.length) % photos.length];
+      button.querySelector('img').src = photo.src;
+      button.setAttribute('aria-label', (offset < 0 ? 'Foto anterior: ' : 'Foto siguiente: ') + photo.title);
+    });
+  }
+
   function show(next) {
+    const previous = index;
     index = (next + photos.length) % photos.length;
     const { src, title, width, height } = photos[index];
     photoLink.href = src;
@@ -35,6 +47,10 @@ if (gallery) {
     image.alt = title;
     image.src = src;
     caption.textContent = title;
+    updatePreviews();
+    if (previous !== index && !reducedMotion.matches && !dialog.open) {
+      image.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 260 });
+    }
     dots.querySelector('[aria-current="true"]')?.removeAttribute('aria-current');
     dots.children[index].setAttribute('aria-current', 'true');
     if (dialog.open) {
@@ -86,17 +102,10 @@ if (gallery) {
     show(index + (event.key === 'ArrowLeft' ? -1 : 1));
   });
 
-  gallery.addEventListener('focusin', schedule);
-  gallery.addEventListener('focusout', () => requestAnimationFrame(schedule));
-  gallery.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
-    hovered = true;
-    schedule();
+  gallery.addEventListener('focusin', event => {
+    if (!dialog.open && event.target !== toggle && event.target.matches(':focus-visible')) setPaused(true);
   });
-  gallery.addEventListener('pointerleave', () => {
-    hovered = false;
-    schedule();
-  });
+  showPreviews.addEventListener('change', updatePreviews);
   toggle.addEventListener('click', () => setPaused(!paused));
   reducedMotion.addEventListener('change', () => setPaused(reducedMotion.matches));
   document.addEventListener('visibilitychange', schedule);
