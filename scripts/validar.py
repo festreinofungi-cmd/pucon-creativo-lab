@@ -3,6 +3,9 @@
 from pathlib import Path
 from html.parser import HTMLParser
 import json
+from collections import Counter
+from urllib.parse import urlsplit, unquote
+from xml.etree import ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]
 required=["index.html", "noticia.html", "assets/logo-pucon-creativo.png", "assets/banner-pucon-creativo.jpg", "assets/logo-reino-fungi.png", "content/sitio.json", "content/agenda.json", "content/noticias.json", ".pages.yml"]
@@ -24,4 +27,52 @@ assert '352' in html, 'Verificar la base de mapeo publicada'
 class Parser(HTMLParser):
     def error(self,message): raise ValueError(message)
 Parser().feed(html)
-print('✓ Validaciones básicas superadas. Listo para revisar diseño.')
+# Comprobaciones de la versión institucional
+for name in ('robots.txt','sitemap.xml','favicon.ico','assets/pucon-creativo-og.jpg','assets/pucon-creativo-favicon-192.png','privacidad.html','contacto-enviado.html','404.html','assets/analytics.js','content/analytics.json'):
+    assert (ROOT/name).is_file(), f'Falta {name}'
+class Audit(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids=[]
+        self.links=[]
+        self.images=[]
+        self.labels=[]
+        self.meta={}
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if 'id' in a: self.ids.append(a['id'])
+        if tag=='a' and a.get('href'): self.links.append(a['href'])
+        if tag=='img':
+            assert 'alt' in a, 'Imagen sin alternativa textual'
+            self.images.append(a.get('src',''))
+        if tag=='label' and a.get('for'): self.labels.append(a['for'])
+        if tag=='meta': self.meta[a.get('property') or a.get('name')]=a.get('content')
+for filename in ('index.html','privacidad.html','contacto-enviado.html','404.html','noticia.html'):
+    p=Audit()
+    p.feed((ROOT/filename).read_text(encoding='utf-8'))
+    assert not [i for i,n in Counter(p.ids).items() if n>1], f'IDs duplicados en {filename}'
+    assert set(p.labels)<=set(p.ids), f'Campos sin asociación de etiquetas en {filename}'
+    for link in p.links+p.images:
+        u=urlsplit(link)
+        if u.scheme or u.netloc: continue
+        if u.path:
+            target=ROOT/unquote(u.path.lstrip('/'))
+            assert target.exists(), f'Ruta interna no encontrada: {link} ({filename})'
+        elif u.fragment:
+            assert u.fragment in p.ids, f'Ancla no encontrada: {link} ({filename})'
+    if filename=='index.html':
+        for field in ('og:title','og:description','og:image','og:url'):
+            assert p.meta.get(field), f'Falta {field}'
+        assert p.meta['og:image'].endswith('/assets/pucon-creativo-og.jpg')
+        assert 'Ministerio de las Culturas, las Artes y el Patrimonio' in html
+        assert 'https://formsubmit.co/redpuconcreativo@gmail.com' in html
+        assert 'name="_captcha" value="false"' not in html
+        assert 'privacidad.html' in html
+cfg=json.loads((ROOT/'content/analytics.json').read_text(encoding='utf-8'))
+if cfg.get('enabled'):
+    import re
+    assert re.fullmatch(r'G-[A-Z0-9]+',cfg.get('measurement_id','')), 'ID GA4 no válido'
+sitemap=ET.parse(ROOT/'sitemap.xml')
+assert sitemap.find('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc').text=='https://puconcreativo.cl/'
+assert 'https://puconcreativo.cl/sitemap.xml' in (ROOT/'robots.txt').read_text(encoding='utf-8')
+print('✓ Validaciones de estructura, enlaces, recursos, metadatos y configuración superadas.')
